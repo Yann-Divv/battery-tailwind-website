@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+    <title>Base Battery</title>
+  <link rel="icon" href="favicon.ico"><link href="style.css" rel="stylesheet"></head>
+  <body
+    x-data="{ page: 'home', 'darkMode': true, 'stickyMenu': false, 'navigationOpen': false, 'scrollTop': false }"
+    x-init="
+         darkMode = JSON.parse(localStorage.getItem('darkMode'));
+         $watch('darkMode', value => localStorage.setItem('darkMode', JSON.stringify(value)))"
+    :class="{'b eh': darkMode === true}"
+  >
+    <!-- ===== Header Start ===== -->
+    <header
+  class="g s r vd ya cj"
+  :class="{ 'hh sm _k dj bl ll' : stickyMenu }"
+  @scroll.window="stickyMenu = (window.pageYOffset > 20) ? true : false"
+>
+  <div class="bb ze ki xn 2xl:ud-px-0 oo wf yf i">
+    <div class="vd to/4 tc wf yf">
+     <div class="text-logo">
+       <a href="index.html">
+        <img class="om" src="images/logo-light.svg" alt="Logo Light" />
+        <!-- <img class="xc nm" src="images/logo-dark.svg" alt="Logo Dark" /> -->
+      </a>
+      <h1>Battery</h1>
+     </div>
+
+
+      <!-- Hamburger Toggle BTN -->
+      <button class="po rc" @click="navigationOpen = !navigationOpen">
+        <span class="rc i pf re pd">
+          <span class="du-block h q vd yc">
+            <span class="rc i r s eh um tg te rd eb ml jl dl" :class="{ 'ue el': !navigationOpen }"></span>
+            <span class="rc i r s eh um tg te rd eb ml jl fl" :class="{ 'ue qr': !navigationOpen }"></span>
+            <span class="rc i r s eh um tg te rd eb ml jl gl" :class="{ 'ue hl': !navigationOpen }"></span>
+          </span>
+          <span class="du-block h q vd yc lf">
+            <span class="rc eh um tg ml jl el h na r ve yc" :class="{ 'sd dl': !navigationOpen }"></span>
+            <span class="rc eh um tg ml jl qr h s pa vd rd" :class="{ 'sd rr': !navigationOpen }"></span>
+          </span>
+        </span>
+      </button>
+      <!-- Hamburger Toggle BTN -->
+    </div>
+
+    <div
+      class="vd wo/4 sd qo f ho oo wf yf"
+      :class="{ 'd hh rm sr td ud qg ug jc yh': navigationOpen }"
+    >
+      <nav>
+        <ul class="tc _o sf yo cg ep">
+          <li><a href="index.html" class="xl" :class="{ 'mk': page === 'home' }">Home</a></li>
+          <li><a href="index.html#features" class="xl">Tentang Kami</a></li>
+          <li class="c i" x-data="{ dropdown: false }">
+            <a
+              href="#"
+              class="xl tc wf yf bg"
+              @click.prevent="dropdown = !dropdown"
+              :class="{ 'mk': page === 'blog-grid' || page === 'blog-single' || page === 'signin' || page === 'signup' || page === '404' }"
+            >
+              Layanan
+
+              <svg
+              :class="{ 'wh': dropdown }"
+              class="th mm we fd pf" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+                <path d="M233.4 406.6c12.5 12.5 32.8 12.5 45.3 0l192-192c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L256 338.7 86.6 169.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l192 192z" />
+              </svg>
+            </a>
+
+            <!-- Dropdown Start -->
+            <ul class="a" :class="{ 'tc': dropdown }">
+              <li><a href="blog-grid.html" class="xl" :class="{ 'mk': page === 'blog-grid' }">Layanan Produk</a></li>
+              <li><a href="Jasa.html" class="xl" :class="{ 'mk': page === 'blog-single' }">Layanan Jasa</a></li>
+            </ul>
+            <!-- Dropdown End -->
+          </li>
+          <li><a href="index.html#galeri" class="xl">Gallery</a></li>
+          <li><a href="index.html#hubungi" class="xl">Contact Us</a></li>
+        </ul>
+      </nav>
+
+      <div class="tc wf ig pb no">
+        <div class="pc h io pa ra" :class="navigationOpen ? '!-ud-visible' : 'd'">
+          <label class="rc ab i">
+            <input type="checkbox" :value="darkMode" @change="darkMode = !darkMode" class="pf vd yc uk h r za ab" />
+            <!-- Icon Sun -->
+            <svg :class="{ 'wn' : page === 'home', 'xh' : page === 'home' && stickyMenu }" class="th om" width="25" height="25" viewBox="0 0 25 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12.0908 18.6363C10.3549 18.6363 8.69 17.9467 7.46249 16.7192C6.23497 15.4916 5.54537 13.8268 5.54537 12.0908C5.54537 10.3549 6.23497 8.69 7.46249 7.46249C8.69 6.23497 10.3549 5.54537 12.0908 5.54537C13.8268 5.54537 15.4916 6.23497 16.7192 7.46249C17.9467 8.69 18.6363 10.3549 18.6363 12.0908C18.6363 13.8268 17.9467 15.4916 16.7192 16.7192C15.4916 17.9467 13.8268 18.6363 12.0908 18.6363ZM12.0908 16.4545C13.2481 16.4545 14.358 15.9947 15.1764 15.1764C15.9947 14.358 16.4545 13.2481 16.4545 12.0908C16.4545 10.9335 15.9947 9.8236 15.1764 9.00526C14.358 8.18692 13.2481 7.72718 12.0908 7.72718C10.9335 7.72718 9.8236 8.18692 9.00526 9.00526C8.18692 9.8236 7.72718 10.9335 7.72718 12.0908C7.72718 13.2481 8.18692 14.358 9.00526 15.1764C9.8236 15.9947 10.9335 16.4545 12.0908 16.4545ZM10.9999 0.0908203H13.1817V3.36355H10.9999V0.0908203ZM10.9999 20.8181H13.1817V24.0908H10.9999V20.8181ZM2.83446 4.377L4.377 2.83446L6.69082 5.14828L5.14828 6.69082L2.83446 4.37809V4.377ZM17.4908 19.0334L19.0334 17.4908L21.3472 19.8046L19.8046 21.3472L17.4908 19.0334ZM19.8046 2.83337L21.3472 4.377L19.0334 6.69082L17.4908 5.14828L19.8046 2.83446V2.83337ZM5.14828 17.4908L6.69082 19.0334L4.377 21.3472L2.83446 19.8046L5.14828 17.4908ZM24.0908 10.9999V13.1817H20.8181V10.9999H24.0908ZM3.36355 10.9999V13.1817H0.0908203V10.9999H3.36355Z" fill=""/>
+            </svg>
+            <!-- Icon Sun -->
+            <img class="xc nm" src="images/icon-moon.svg" alt="Moon" />
+          </label>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</header>
+
+    <!-- ===== Header End ===== -->
+
+    <main>
+      <!-- ===== Hero Start ===== -->
+       <!-- WhatsApp Floating Button -->
+<!-- WhatsApp Floating Button -->
+<a
+  href="https://wa.me/628816609989?text=Halo%20saya%20tertarik%20dengan%20layanan%20Anda"
+  class="whatsapp-float"
+  target="_blank"
+  title="Hubungi Kami via WhatsApp"
+>
+  <!-- Ikon WhatsApp SVG -->
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" class="whatsapp-icon">
+    <path fill="white" d="M16.001 2.003c-7.727 0-13.999 6.271-13.999 13.999 0 2.476.648 4.89 1.874 7.008L2 30l7.191-1.866c1.982 1.1 4.23 1.682 6.81 1.682 7.729 0 14-6.271 14-13.999s-6.271-13.999-14-13.999zm0 25.597c-2.185 0-4.328-.582-6.203-1.686l-.443-.26-4.276 1.109 1.137-4.167-.288-.457c-1.16-1.841-1.772-3.976-1.772-6.145 0-6.34 5.16-11.5 11.5-11.5 6.342 0 11.502 5.16 11.502 11.5 0 6.34-5.16 11.501-11.502 11.501zm6.564-8.688c-.357-.179-2.107-1.039-2.434-1.157-.327-.119-.565-.178-.803.179-.238.357-.922 1.157-1.131 1.395-.208.238-.416.268-.773.09-.357-.179-1.504-.553-2.865-1.763-1.058-.944-1.77-2.11-1.977-2.467-.208-.357-.023-.549.157-.727.162-.16.357-.416.535-.625.179-.208.238-.357.357-.595.119-.238.06-.446-.03-.625-.09-.179-.803-1.937-1.098-2.646-.29-.697-.586-.603-.803-.615l-.682-.013c-.238 0-.625.089-.951.446-.327.357-1.248 1.218-1.248 2.971s1.277 3.449 1.455 3.688c.179.238 2.513 3.84 6.09 5.389.852.367 1.515.585 2.032.748.854.271 1.63.233 2.242.141.684-.102 2.107-.861 2.405-1.693.297-.832.297-1.547.208-1.693-.089-.146-.327-.238-.684-.416z"/>
+  </svg>
+</a>
+
+      <!-- ===== 404 Start ===== -->
+      <section class="i pg ji gp uq">
+        <!-- Bg Shapes -->
+        <span class="rc h s r vd fd/5 fh rm"></span>
+        <img src="images/shape-08.svg" alt="Shape Bg" class="h q r" />
+        <img src="images/shape-10.svg" alt="Shape" class="h _ aa" />
+
+        <!-- Section Title Start -->
+        <div
+          x-data="{ sectionTitle: `LAYANAN JASA`, sectionTitleText: `Selain Layanan Produk, Kami Juga Menyediakan Berbagai Layanan Jasa Bagi Pelanggan!`}"
+        >
+          <div class="animate_top bb ze rj ki xn vq">
+    <h2
+            x-text="sectionTitle"
+            class="fk vj pr kk wm on/5 gq/2 bb _b"
+    >
+    </h2>
+    <p class="bb on/5 wo/5 hq" x-text="sectionTitleText"></p>
+     </div>
+        </div>
+        <!-- Section Title End -->
+
+        <div class="bb ze i va ki xn xq jb jo">
+          <div class="wc qf pn xo gg cp">
+            <!-- Blog Item -->
+            <div class="animate_top sg vk rm xm">
+              <div class="c rc i z-1 pg">
+                <img class="img-produk w-full" src="images/Jasa/Cons.jpeg" alt="Blog" />
+                <div
+                  class="im h r s df vd yc wg tc wf xf al hh/20 nl il z-10">
+                </div>
+              </div>
+              <div class="yh">
+                <div class="tc uf wf ag jq">
+                  <div class="tc wf ag">
+                    <p>Layanan Jasa</p>
+                  </div>
+                </div>
+                <h4 class="ek tj ml il kk wm xl eq lb">
+                  <p>Jasa Konsultasi Gratis</p>
+                </h4>
+              </div>
+            </div>
+
+            <!-- Blog Item -->
+            <div class="animate_top sg vk rm xm">
+              <div class="c rc i z-1 pg">
+                <img class="img-produk w-full" src="images/Jasa/CekKA.jpg" alt="Blog" />
+
+                <div class="im h r s df vd yc wg tc wf xf al hh/20 nl il z-10">
+                </div>
+              </div>
+              <br>
+              <div class="yh">
+                <div class="tc uf wf ag jq">
+                  <div class="tc wf ag">
+                    <p>Layanan Jasa</p>
+                  </div>
+                </div>
+                <h4 class="ek tj ml il kk wm xl eq lb">
+                  <p>Cek Kondisi Aki Gratis</p>
+                </h4>
+              </div>
+            </div>
+
+            <!-- Blog Item -->
+            <div class="animate_top sg vk rm xm">
+              <div class="c rc i z-1 pg">
+                <img class="img-produk w-full" src="images/Jasa/CekKl.png" alt="Blog" />
+
+                <div
+                  class="im h r s df vd yc wg tc wf xf al hh/20 nl il z-10">
+                </div>
+              </div>
+              <br>
+              <br>
+              <div class="yh">
+                <div class="tc uf wf ag jq">
+                  <div class="tc wf ag">
+                    <p>Layanan Jasa</p>
+                  </div>
+                </div>
+                <h4 class="ek tj ml il kk wm xl eq lb">
+                  <p>Cek Kelistrikan Kendaraan</p>
+                </h4>
+              </div>
+            </div>
+
+            <!-- Blog Item -->
+            <div class="animate_top sg vk rm xm">
+              <div class="c rc i z-1 pg">
+                <img class="img-produk w-full" src="images/Jasa/Tukar Tambah.jpg" alt="Blog" />
+
+                <div
+                  class="im h r s df vd yc wg tc wf xf al hh/20 nl il z-10">
+                </div>
+              </div>
+
+              <div class="yh">
+                <div class="tc uf wf ag jq">
+                  <div class="tc wf ag">
+                    <p>Layanan Jasa</p>
+                  </div>
+                </div>
+                <h4 class="ek tj ml il kk wm xl eq lb">
+                  <p>Tukar Tambah Aki</p>
+                </h4>
+              </div>
+            </div>
+
+            <!-- Blog Item -->
+            <div class="animate_top sg vk rm xm">
+              <div class="c rc i z-1 pg">
+                <img class="img-produk w-full" src="images/Jasa/Recharge.jpeg" alt="Blog" />
+
+                <div
+                  class="im h r s df vd yc wg tc wf xf al hh/20 nl il z-10">
+                </div>
+              </div>
+              <div class="yh">
+                <div class="tc uf wf ag jq">
+                  <div class="tc wf ag">
+                    <p>Layanan Jasa</p>
+                  </div>
+                </div>
+                <h4 class="ek tj ml il kk wm xl eq lb">
+                  <p>Jasa Charging Aki</p>
+                </h4>
+              </div>
+            </div>
+
+            <!-- Blog Item -->
+            <div class="animate_top sg vk rm xm">
+              <div class="c rc i z-1 pg">
+                <img class="img-produk w-full" src="images/Jasa/DS.jpeg" alt="Blog" />
+                <div class="im h r s df vd yc wg tc wf xf al hh/20 nl il z-10">
+                </div>
+              </div>
+              <div class="yh">
+                <div class="tc uf wf ag jq">
+                  <div class="tc wf ag">
+                    <p>Layanan Jasa</p>
+                  </div>
+                </div>
+                <h4 class="ek tj ml il kk wm xl eq lb">
+                  <ap>Antar Pasang & COD</p>
+                </h4>
+              </div>
+            </div>
+          </div>
+
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- ===== 404 End ===== -->
+    </main>
+
+ <!-- ===== CTA Start ===== -->
+      <section class="i pg gh ji">
+  <!-- Bg Shape -->
+  <img class="h p q" src="images/shape-16.svg" alt="Bg Shape" />
+
+  <div class="bb ye i z-10 ki xn dr">
+    <div class="tc uf sn tn un gg">
+      <div class="animate_left to/2">
+        <h2 class="fk vj zp pr lk ac">
+            Mau Info Lebih Lanjut?
+        </h2>
+        <p class="lk">
+            Silahkan Kunjungi Toko Kami Sekarang Juga Pada Maps Disamping!
+        </p>
+         <p class="lk"> Anda Juga Bisa Melihat Ulasan Testimoni Dari Pelanggan Kami Pada Maps Tersebut!
+        </p>
+      </div>
+      <div class="img-about border-4 border-blue-600 shadow-lg">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d16545.12151332769!2d109.65803359684354!3d-7.676919703597764!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e7ac9f38451babf%3A0xfc4d007b5bb9d8cd!2sCS.AKI%20(%20Toko%20AKI%2FACCU%20Mobil-Motor%20)!5e0!3m2!1sid!2sid!4v1752863718788!5m2!1sid!2sid"
+        width="530"
+        height="300"
+        style="border:0; border-radius: 12px; margin-left: -150px"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+      ></iframe>
+    </div>
+    </div>
+  </div>
+</section>
+
+      <!-- ===== CTA End ===== -->
+    </main>
+    <!-- ===== Footer Start ===== -->
+<footer>
+  <div class="bb ze ki xn 2xl:ud-px-0">
+    <!-- Footer Top -->
+    <div class="ji gp">
+      <div class="tc uf ap gg fp">
+        <div class="animate_top zd/2 to/4">
+          <a href="index.html">
+            <div class="text-logo">
+            <img src="images/logo-light.svg" alt="Logo" class="om" />
+            <img src="images/logo-dark.svg" alt="Logo" class="xc nm" />
+            <f>Battery</f>
+            </div>
+          </a>
+
+          <p class="lc fb">Pusat Layanan Spesialis AKI Di Kebumen</p>
+
+          <ul class="tc wf cg">
+            <li>
+              <a href="https://www.facebook.com/share/1AHYsG4k7b/" target="_blank" title="Facebook">
+                <svg class="vh ul cl il" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <g clip-path="url(#clip0_48_1499)">
+                    <path d="M14 13.5H16.5L17.5 9.5H14V7.5C14 6.47 14 5.5 16 5.5H17.5V2.14C17.174 2.097 15.943 2 14.643 2C11.928 2 10 3.657 10 6.7V9.5H7V13.5H10V22H14V13.5Z" fill="" />
+                  </g>
+                  <defs>
+                    <clipPath id="clip0_48_1499">
+                      <rect width="24" height="24" fill="white" />
+                    </clipPath>
+                  </defs>
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a href="https://x.com/Akunkhusus20982?t=crnPH-2HrrYC8pSYmbKKuw&s=09" target="_blank" title="Twitter">
+                <svg class="vh ul cl il" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <g clip-path="url(#clip0_48_1502)">
+                    <path
+                      d="M22.162 5.65593C21.3985 5.99362 20.589 6.2154 19.76 6.31393C20.6337 5.79136 21.2877 4.96894 21.6 3.99993C20.78 4.48793 19.881 4.82993 18.944 5.01493C18.3146 4.34151 17.4803 3.89489 16.5709 3.74451C15.6615 3.59413 14.7279 3.74842 13.9153 4.18338C13.1026 4.61834 12.4564 5.30961 12.0771 6.14972C11.6978 6.98983 11.6067 7.93171 11.818 8.82893C10.1551 8.74558 8.52832 8.31345 7.04328 7.56059C5.55823 6.80773 4.24812 5.75098 3.19799 4.45893C2.82628 5.09738 2.63095 5.82315 2.63199 6.56193C2.63199 8.01193 3.36999 9.29293 4.49199 10.0429C3.828 10.022 3.17862 9.84271 2.59799 9.51993V9.57193C2.59819 10.5376 2.93236 11.4735 3.54384 12.221C4.15532 12.9684 5.00647 13.4814 5.95299 13.6729C5.33661 13.84 4.6903 13.8646 4.06299 13.7449C4.32986 14.5762 4.85 15.3031 5.55058 15.824C6.25117 16.345 7.09712 16.6337 7.96999 16.6499C7.10247 17.3313 6.10917 17.8349 5.04687 18.1321C3.98458 18.4293 2.87412 18.5142 1.77899 18.3819C3.69069 19.6114 5.91609 20.2641 8.18899 20.2619C15.882 20.2619 20.089 13.8889 20.089 8.36193C20.089 8.18193 20.084 7.99993 20.076 7.82193C20.8949 7.2301 21.6016 6.49695 22.163 5.65693L22.162 5.65593Z"
+                      fill=""
+                    />
+                  </g>
+                  <defs>
+                    <clipPath id="clip0_48_1502">
+                      <rect width="24" height="24" fill="white" />
+                    </clipPath>
+                  </defs>
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.instagram.com/gilangaristyawan?igsh=MXdhZ3RzcXhoOGkybQ==" target="_blank" title="Instagram">
+              <svg width="32" height="32" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+               <path fill="#bfbfbf" d="M349.33 69.33H162.67C104.64 69.33 60.33 113.65 60.33 171.67v176.66c0 58.03 44.31 102.34 102.34 102.34h186.66c58.03 0 102.34-44.31 102.34-102.34V171.67c0-58.02-44.31-102.34-102.34-102.34zm-93.33 85.34a96 96 0 1 1 0 192 96 96 0 0 1 0-192zm112 6.67a21.33 21.33 0 1 1 0 42.66 21.33 21.33 0 0 1 0-42.66zm-112 42.66a53.33 53.33 0 1 0 0 106.66 53.33 53.33 0 0 0 0-106.66z"/>
+               </svg>
+             </a>
+            </li>
+            <li>
+              <a href="http://www.youtube.com/@dendysetiawan1966" target="_blank" title="YouTube">
+               <svg class="vh ul cl il" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512" width="32" height="32" fill="#FF0000">
+               <path d="M549.655 124.083c-6.281-23.672-24.764-42.229-48.278-48.578C457.958 64 288 64 288 64s-169.958 0-213.377 11.505c-23.514 6.349-41.997 24.906-48.278 48.578C16 168.159 16 256.003 16 256.003s0 87.83 10.345 131.918c6.281 23.672 24.764 42.229 48.278 48.578C118.042 448 288 448 288 448s169.958 0 213.377-11.501c23.514-6.349 41.997-24.906 48.278-48.578C560 343.833 560 256.003 560 256.003s0-87.844-10.345-131.92zM232 336.003V176.003l142 80z"/>
+               </svg>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.tiktok.com/@xyz58394" target="_blank" title="TikTok">
+               <svg class="vh ul cl il" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" width="32" height="32" fill="#000000">
+               <path d="M448,209.9V125.1c-41.1,0-81-13.3-113.3-37.8V262.3c0,74.3-60.3,134.6-134.6,134.6S65.5,336.6,65.5,262.3c0-53.6,32.3-99.6,78.7-120.2v84.3c-13.1,9.7-21.7,25.2-21.7,42.9c0,29.3,23.8,53.1,53.1,53.1s53.1-23.8,53.1-53.1V0h85.3c4.5,66.1,58.8,119.2,124.5,121.2v88.7H448z"/>
+               </svg>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="vd ro tc sf rn un gg vn">
+          <div class="animate_top">
+            <h4 class="kk wm tj ec">Quick Links</h4>
+
+            <ul>
+              <li><a href="index.html" class="sc xl vb">Home</a></li>
+              <li><a href="blog-grid.html" class="sc xl vb">Product</a></li>
+              <li>
+                <a href="Jasa.html" class="sc xl vb">
+                  Jasa 
+                  <span class="sc ek uj lk nh rg zi _i nc">Gratis</span>
+                </a>
+              </li>
+              <li><a href="index.html#galeri" class="sc xl vb">Dokumentasi</a></li>
+            </ul>
+          </div>
+
+          <div class="animate_top">
+            <h4 class="kk wm tj ec">Services</h4>
+
+            <ul>
+              <li><a class="sc xl vb">Layanan Produk</a></li>
+              <li><a class="sc xl vb">Layanan Jasa</a></li>
+            </ul>
+          </div>
+
+          <div class="animate_top">
+            <h4 class="kk wm tj ec">Keunggulan</h4>
+
+            <ul>
+              <li><a class="sc xl vb">Buka Setiap Hari</a></li>
+              <li><a class="sc xl vb">Layanan Lengkap</a></li>
+              <li><a class="sc xl vb">Teknisi Terampil</a></li>
+              <li><a class="sc xl vb">Respon Cepat</a></li>
+            </ul>
+          </div>
+
+          <div class="animate_top">
+            <h4 class="kk wm tj ec">E-Mail</h4>
+            <p class="ac qe">Alamat E-mail</p>
+
+            <a href="mailto:aristyawangilang@gmail.com" title="Email">
+  <svg width="32" height="32" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+    <path fill="#999999" d="M467 61H45C20.2 61 0 81.2 0 106v300c0 24.8 20.2 45 45 45h422c24.8 0 45-20.2 45-45V106c0-24.8-20.2-45-45-45zM467 106v40.5L263.6 287.8c-3.9 2.9-9.3 2.9-13.2 0L45 146.5V106h422zM45 406V183.5l178.4 134c8.6 6.5 19.1 10 29.6 10s21-3.4 29.6-10L467 183.5V406H45z"/>
+  </svg>
+</a>
+
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Footer Top -->
+
+    <!-- Footer Bottom -->
+    <div class="bh ch pm tc uf sf yo wf xf ap cg fp bj">
+      <div class="animate_top">
+        <ul class="tc wf gg">
+          <li><a href="#" class="xl">Bahasa Indonesia</a></li>
+        </ul>
+      </div>
+
+      <div class="animate_top">
+        <p>Copyright &copy; 2025 - Base Battery</p>
+      </div>
+    </div>
+    <!-- Footer Bottom -->
+  </div>
+</footer>
+
+    <!-- ===== Footer End ===== -->
+
+    <!-- ====== Back To Top Start ===== -->
+    <button
+  class="xc wf xf ie ld vg sr gh tr g sa ta _a"
+  @click="window.scrollTo({top: 0, behavior: 'smooth'})"
+  @scroll.window="scrollTop = (window.pageYOffset > 50) ? true : false"
+  :class="{ 'uc' : scrollTop }"
+>
+  <svg class="uh se qd" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+    <path d="M233.4 105.4c12.5-12.5 32.8-12.5 45.3 0l192 192c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L256 173.3 86.6 342.6c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3l192-192z" />
+  </svg>
+</button>
+    <!-- ====== Back To Top End ===== -->
+    <script>
+      //  Pricing Table
+      const setup = () => {
+        return {
+          isNavOpen: false,
+
+          billPlan: 'monthly',
+
+          plans: [
+            {
+              name: 'Starter',
+              price: {
+                monthly: 29,
+                annually: 29 * 12 - 199,
+              },
+              features: ['400 GB Storaget', 'Unlimited Photos & Videos', 'Exclusive Support'],
+            },
+            {
+              name: 'Growth Plan',
+              price: {
+                monthly: 59,
+                annually: 59 * 12 - 100,
+              },
+              features: ['400 GB Storaget', 'Unlimited Photos & Videos', 'Exclusive Support'],
+            },
+            {
+              name: 'Business',
+              price: {
+                monthly: 139,
+                annually: 139 * 12 - 100,
+              },
+              features: ['400 GB Storaget', 'Unlimited Photos & Videos', 'Exclusive Support'],
+            },
+          ],
+        };
+      };
+    </script>
+  <script defer src="bundle.js"></script></body>
+</html>
