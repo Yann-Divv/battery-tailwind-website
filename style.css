@@ -290,6 +290,10 @@ Correct the cursor style of increment and decrement buttons in Safari.
   color: black;
 }
 
+body.b .text-logo h1{
+  color: #fff;
+}
+
 .img-ori{
   margin: auto;
 }
