@@ -5,7 +5,7 @@ A simple **Company Profile** web-based html with taildwind css for rapid and mod
 ## Technologies Used 
 
 - **Frontend**: HTML, CSS, JavaScript, Taildwind Css, Swiper.js  
-- **Libraries**: Font Awesome, Google Maps AP, Webpack
+- **Libraries**: Font Awesome, Google Maps API, Webpack
 
 ## License
 
