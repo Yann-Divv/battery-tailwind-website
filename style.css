@@ -2691,3 +2691,18 @@ a svg:hover {
   transition: 0.3s ease;
   filter: drop-shadow(0 0 6px rgba(220, 39, 67, 0.4));
 }
+
+/* Dark mode: tingkatkan kontras teks agar mudah terbaca */
+body.b {
+  color: #cbd5e1;
+}
+
+body.b .pk,
+body.b .ok {
+  color: #cbd5e1 !important;
+}
+
+body.b .text-logo,
+body.b .text-logo f {
+  color: #ffffff;
+}

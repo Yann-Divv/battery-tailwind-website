@@ -10,7 +10,7 @@
   <body
     x-data="{ page: 'home', 'darkMode': true, 'stickyMenu': false, 'navigationOpen': false, 'scrollTop': false }"
     x-init="
-         darkMode = JSON.parse(localStorage.getItem('darkMode'));
+         darkMode = localStorage.getItem('darkMode') === null ? true : JSON.parse(localStorage.getItem('darkMode'));
          $watch('darkMode', value => localStorage.setItem('darkMode', JSON.stringify(value)))"
     :class="{'b eh': darkMode === true}"
   >
@@ -424,7 +424,7 @@
             <!-- Team Item -->
             <div class="animate_top rj">
               <div class="img-gal c i pg z-1">
-                <img class="vd" src="images/Galeri1/Dendy_PhotoGrid.png" alt="Team" />
+                <img class="vd" src="images/Galeri1/Z2.jpg" alt="Team" />
 
                 <div class="ef im nl il">
                   <span class="h -ud-left-5 -ud-bottom-21 rc de gd gh if wa"></span>
